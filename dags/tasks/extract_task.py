@@ -1,7 +1,7 @@
 import pandas as pd
 
 def extract(**kwargs):
-    file_path = "/opt/airflow/data/raw/stock_prices.csv"  # 👈 เปลี่ยนเป็นไฟล์จริง
+    file_path = "/opt/airflow/data/raw/raw_sales.csv"  # 👈 เปลี่ยนเป็นไฟล์จริง
     print(f"Extracting data from {file_path} ...")
 
     df = pd.read_csv(file_path)

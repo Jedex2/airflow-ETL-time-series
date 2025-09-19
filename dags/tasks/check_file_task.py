@@ -2,7 +2,7 @@ import os
 import pandas as pd
 
 def check_file_exists(**kwargs):
-    file_path = "/opt/airflow/data/raw/stock_prices.csv"
+    file_path = "/opt/airflow/data/raw/raw_sales.csv"
 
     if not os.path.isfile(file_path):
         raise FileNotFoundError(f"❌ File not found: {file_path}")
@@ -12,12 +12,11 @@ def check_file_exists(**kwargs):
     print("📊 Columns in CSV:", list(df.columns))
     print("🔍 First rows:\n", df.head())
 
-    required_cols = ["date", "close"]   # 👈 ใช้ date+close ตามไฟล์จริง
+    required_cols = ["datesold", "price"]
     for col in required_cols:
         if col not in df.columns:
             raise ValueError(f"❌ Missing required column: {col}")
 
-    if df["date"].isnull().any() or df["close"].isnull().any():
-        raise ValueError("❌ Null values found in 'date' or 'close' columns")
+        if df["datesold"].isnull().any() or df["price"].isnull().any():
+            raise ValueError("❌ Null values found in 'datesold' or 'price' columns")
 
-    print("✅ File validation passed!")
